@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>OAT STUDIO | Marketing Audiovisual</title>
+<meta name="description" content="OAT STUDIO crea vídeos profesionales para ayudar a negocios locales a destacar en redes sociales.">
+<script>document.documentElement.classList.add("js");</script>
+<style>
+:root{--black:#08080b;--dark:#111116;--purple:#8755ff;--white:#fff;--gray:#a5a3af}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:105px}
+body{background:var(--black);color:var(--white);font-family:Arial,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;font-family:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--purple);outline-offset:4px;border-radius:6px}
+
+header{min-height:105px;display:flex;align-items:center;justify-content:space-between;padding:12px 6%;border-bottom:1px solid #24232a;position:sticky;top:0;background:rgba(8,8,11,.96);backdrop-filter:blur(15px);z-index:100;gap:25px}
+.oat-brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.oat-symbol{width:76px;height:76px;flex-shrink:0;transition:transform .35s}
+.oat-brand:hover .oat-symbol{transform:rotate(-8deg) scale(1.06)}
+.oat-name{display:flex;flex-direction:column;line-height:1}
+.oat-name strong{font-size:39px;font-weight:900;letter-spacing:2px}
+.oat-name small{font-size:17px;letter-spacing:6px;margin-top:7px}
+.oat-agency{font-style:normal;font-size:7px;font-weight:bold;letter-spacing:1.5px;color:#bba5ff;margin-top:7px;white-space:nowrap}
+.oat-divider{width:1px;height:65px;background:var(--purple);margin:0 15px;flex-shrink:0}
+.oat-slogan{display:flex;flex-direction:column;gap:9px}
+.oat-slogan strong{font-size:17px;white-space:nowrap}
+.oat-slogan strong span{color:var(--purple)}
+.oat-slogan small{font-size:9px;line-height:1.9;letter-spacing:3px;color:#d0ced8}
+
+nav{display:flex;gap:25px;align-items:center}
+nav a{font-size:13px;color:#c8c6d0;transition:.3s}
+nav a:hover{color:var(--purple)}
+.nav-button,.primary-button{background:var(--purple);color:#fff;padding:14px 23px;border-radius:6px;border:none;font-weight:bold;display:inline-block;transition:.3s}
+nav a.nav-button{color:#fff}
+.nav-button:hover,.primary-button:hover{background:#a17cff;transform:translateY(-3px)}
+.menu-toggle{display:none;background:none;color:#fff;border:0;font-size:27px}
+
+.hero{min-height:680px;display:flex;align-items:center;padding:90px 10%;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:450px;height:450px;background:var(--purple);filter:blur(180px);opacity:.23;right:5%;top:15%}
+.hero-content{max-width:750px;position:relative;z-index:2}
+.tag{color:#bba5ff;font-size:12px;letter-spacing:4px;font-weight:bold}
+.hero h1{font-size:clamp(48px,8vw,92px);line-height:1.03;margin:25px 0;letter-spacing:-4px}
+.hero h1 span{color:var(--purple)}
+.hero p{color:var(--gray);line-height:1.8;max-width:550px;margin-bottom:35px;font-size:17px}
+.secondary-button{border:1px solid #55515f;padding:14px 23px;border-radius:6px;display:inline-block;margin-left:12px;transition:.3s}
+.secondary-button:hover{border-color:var(--purple);color:#bba5ff}
+
+section{padding:100px 10%}
+.section-title{font-size:clamp(32px,5vw,52px);margin:15px 0;letter-spacing:-2px}
+.section-description{color:var(--gray);max-width:600px;line-height:1.8;margin-bottom:50px}
+
+.services{background:var(--dark)}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.service-card{background:#19191f;border:1px solid #292832;padding:35px 28px;border-radius:12px;transition:.35s}
+.service-card:hover{transform:translateY(-8px);border-color:var(--purple)}
+.service-icon{font-size:32px;margin-bottom:25px}
+.service-card h3{margin-bottom:15px;font-size:20px}
+.service-card p{color:var(--gray);line-height:1.7;font-size:14px}
+
+.process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:35px}
+.process-number{font-size:45px;font-weight:900;color:var(--purple);margin-bottom:20px}
+.process-grid p{color:var(--gray);line-height:1.7;margin-top:12px}
+
+.pricing{background:var(--dark);text-align:center}
+.price-card{max-width:520px;margin:0 auto;padding:45px;background:linear-gradient(145deg,#1c1928,#111116);border:1px solid var(--purple);border-radius:16px;box-shadow:0 0 60px rgba(135,85,255,.12)}
+.price{font-size:65px;font-weight:900;margin:20px 0 5px}
+.price span{font-size:19px;color:var(--gray)}
+.price-card ul{list-style:none;text-align:left;margin:35px 0}
+.price-card li{padding:13px 0;border-bottom:1px solid #302d39;color:#dedce5}
+.price-card li::before{content:"✓";color:var(--purple);margin-right:12px;font-weight:bold}
+
+.contact{text-align:center}
+.contact-box{max-width:650px;margin:auto}
+.contact-box p{color:var(--gray);line-height:1.8;margin:20px 0 30px}
+
+.contact-form{display:grid;gap:16px;text-align:left}
+.contact-form label{display:grid;gap:7px;font-size:13px;color:#c8c6d0}
+.contact-form input,.contact-form textarea{width:100%;background:#111116;border:1px solid #302d39;border-radius:6px;padding:14px;color:#fff;font:inherit;font-size:15px;transition:border-color .3s}
+.contact-form input:focus,.contact-form textarea:focus{outline:none;border-color:var(--purple)}
+.contact-form .invalid{border-color:#ff6b6b}
+.contact-form .primary-button{justify-self:center;margin-top:6px}
+.contact-form .primary-button:disabled{opacity:.6;cursor:wait;transform:none}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.contact-box .form-msg{margin:4px 0 0;text-align:center;min-height:22px;color:#bba5ff;font-size:14px}
+.contact-box .form-msg.error{color:#ff8f8f}
+footer{padding:35px 8%;border-top:1px solid #24232a;display:flex;justify-content:space-between;align-items:center;color:var(--gray);font-size:13px;gap:20px}
+.footer-brand .oat-symbol{width:52px;height:52px}
+.footer-brand .oat-name strong{font-size:25px}
+.footer-brand .oat-name small{font-size:11px;letter-spacing:4px}
+.footer-brand .oat-agency{font-size:5px;letter-spacing:1px;margin-top:4px}
+.footer-brand .oat-divider{height:45px;margin:0 8px}
+.footer-brand .oat-slogan strong{font-size:12px}
+.footer-brand .oat-slogan small{font-size:7px;letter-spacing:2px}
+
+.js .reveal{opacity:0;transform:translateY(35px);transition:opacity .8s,transform .8s}
+.js .reveal.visible{opacity:1;transform:none}
+
+@media(max-width:1050px){
+  .oat-divider,.oat-slogan{display:none}
+  header{padding:12px 5%}
+  nav{gap:15px}
+}
+@media(max-width:800px){
+  html{scroll-padding-top:85px}
+  header{min-height:85px;padding:10px 6%}
+  .oat-symbol{width:49px;height:49px}
+  .oat-brand{gap:9px}
+  .oat-name strong{font-size:27px}
+  .oat-name small{font-size:11px;letter-spacing:4px;margin-top:5px}
+  .oat-agency{font-size:5px;letter-spacing:1px;margin-top:4px}
+  .menu-toggle{display:block}
+  nav{display:none;position:absolute;top:85px;left:0;width:100%;background:#111116;padding:30px;flex-direction:column;gap:25px;align-items:stretch;text-align:center}
+  nav.active{display:flex}
+  .hero{min-height:600px;padding:80px 7%}
+  .hero h1{letter-spacing:-2px}
+  section{padding:75px 7%}
+  .service-grid,.process-grid{grid-template-columns:1fr}
+  .secondary-button{margin:15px 0 0}
+  .price-card{padding:30px 20px}
+  footer{flex-direction:column;text-align:center}
+  .footer-brand .oat-divider,.footer-brand .oat-slogan{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#inicio" class="oat-brand" aria-label="OAT Studio, ir al inicio">
+    <svg viewBox="0 0 120 120" class="oat-symbol" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <g fill="none" stroke="#8755ff" stroke-width="7" stroke-linecap="round">
+        <path d="M12 37 V20 Q12 10 22 10 H42"/>
+        <path d="M78 10 H98 Q108 10 108 20 V37"/>
+        <path d="M12 83 V100 Q12 110 22 110 H42"/>
+        <path d="M78 110 H98 Q108 110 108 100 V83"/>
+      </g>
+      <circle cx="60" cy="60" r="39" fill="#fff"/>
+      <g fill="#111116">
+        <path d="M60 21 L76 36 L57 55 L38 35 Z"/>
+        <path d="M99 60 L84 76 L65 57 L85 38 Z"/>
+        <path d="M60 99 L44 84 L63 65 L82 85 Z"/>
+        <path d="M21 60 L36 44 L55 63 L35 82 Z"/>
+      </g>
+      <path d="M52 47 L76 60 L52 74 Z" fill="#8755ff"/>
+    </svg>
+    <span class="oat-name"><strong>OAT</strong><small>STUDIO</small><em class="oat-agency">AGENCIA DE MARKETING</em></span>
+    <span class="oat-divider"></span>
+    <span class="oat-slogan">
+      <strong>Crea. Conecta. <span>Crece.</span></strong>
+      <small>MARKETING AUDIOVISUAL<br>PARA TU NEGOCIO</small>
+    </span>
+  </a>
+
+  <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">☰</button>
+
+  <nav id="nav">
+    <a href="#inicio">Inicio</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#proceso">Cómo trabajamos</a>
+    <a href="#planes">Planes</a>
+    <a href="#contacto" class="nav-button">Contactar</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+  <div class="hero-content reveal">
+    <div class="tag">OAT STUDIO · MARKETING AUDIOVISUAL</div>
+    <h1>TU NEGOCIO.<br>NUESTRA <span>VISIÓN.</span></h1>
+    <p>Creamos contenido audiovisual para negocios que quieren destacar, conectar con sus clientes y construir una presencia profesional en redes sociales.</p>
+    <a href="#planes" class="primary-button">Descubre nuestros planes →</a>
+    <a href="#servicios" class="secondary-button">Qué hacemos</a>
+  </div>
+</section>
+
+<section class="services" id="servicios">
+  <div class="reveal">
+    <div class="tag">QUÉ HACEMOS</div>
+    <h2 class="section-title">Tu negocio merece<br>ser visto.</h2>
+    <p class="section-description">Transformamos tus productos, servicios y espacios en contenido visual atractivo para tus redes sociales.</p>
+  </div>
+  <div class="service-grid">
+    <article class="service-card reveal">
+      <div class="service-icon">🎥</div>
+      <h3>Producción de vídeo</h3>
+      <p>Grabamos en tu establecimiento para mostrar lo mejor de tu negocio.</p>
+    </article>
+    <article class="service-card reveal">
+      <div class="service-icon">✂️</div>
+      <h3>Edición profesional</h3>
+      <p>Editamos cada vídeo con ritmo, música, textos y una imagen cuidada.</p>
+    </article>
+    <article class="service-card reveal">
+      <div class="service-icon">📱</div>
+      <h3>Contenido para redes</h3>
+      <p>Preparamos vídeos verticales para Instagram, TikTok y otras plataformas.</p>
+    </article>
+  </div>
+</section>
+
+<section id="proceso">
+  <div class="reveal">
+    <div class="tag">NUESTRO MÉTODO</div>
+    <h2 class="section-title">Así trabajamos.</h2>
+    <p class="section-description">Un proceso sencillo para que tú puedas centrarte en tu negocio.</p>
+  </div>
+  <div class="process-grid">
+    <article class="reveal">
+      <div class="process-number">01</div>
+      <h3>Conocemos tu negocio</h3>
+      <p>Hablamos contigo, conocemos tus productos y definimos qué contenido podemos crear.</p>
+    </article>
+    <article class="reveal">
+      <div class="process-number">02</div>
+      <h3>Grabamos y editamos</h3>
+      <p>Visitamos tu establecimiento y producimos vídeos adaptados a tu marca.</p>
+    </article>
+    <article class="reveal">
+      <div class="process-number">03</div>
+      <h3>Entregamos el contenido</h3>
+      <p>Recibes tus vídeos listos para publicar en tus redes sociales.</p>
+    </article>
+  </div>
+</section>
+
+<section class="pricing" id="planes">
+  <div class="reveal">
+    <div class="tag">NUESTRO PLAN MENSUAL</div>
+    <h2 class="section-title">Contenido que destaca.</h2>
+    <p class="section-description" style="margin-left:auto;margin-right:auto">Una solución de contenido audiovisual para mantener activa la presencia de tu negocio.</p>
+  </div>
+  <div class="price-card reveal">
+    <div class="tag">OAT MONTHLY</div>
+    <div class="price">500€ <span>/ mes</span></div>
+    <p style="color:#aaa">Todo lo necesario para crear contenido mensual.</p>
+    <ul>
+      <li>4 vídeos profesionales al mes</li>
+      <li>Grabación en tu establecimiento</li>
+      <li>Edición y montaje</li>
+      <li>Formato vertical para redes sociales</li>
+      <li>Ideas y planificación de contenido</li>
+      <li>Entrega digital de los vídeos</li>
+    </ul>
+    <a href="#contacto" class="primary-button">Quiero información →</a>
+  </div>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="contact-box reveal">
+    <div class="tag">HABLEMOS</div>
+    <h2 class="section-title">Hagamos que tu negocio<br><span style="color:var(--purple)">destaque.</span></h2>
+    <p>¿Tienes una tienda, restaurante o negocio local? Cuéntanos qué haces y descubramos qué contenido podemos crear para ti.</p>
+    <form id="contactForm" class="contact-form" novalidate>
+      <input type="text" name="web" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label>Nombre
+        <input type="text" name="nombre" required autocomplete="name">
+      </label>
+      <label>Tu negocio
+        <input type="text" name="negocio" autocomplete="organization">
+      </label>
+      <label>Teléfono o email
+        <input type="text" name="contacto" required>
+      </label>
+      <label>Cuéntanos qué necesitas
+        <textarea name="mensaje" rows="4"></textarea>
+      </label>
+      <button class="primary-button" type="submit" id="formBtn">Enviar →</button>
+      <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <a href="#inicio" class="oat-brand footer-brand" aria-label="OAT Studio, ir al inicio">
+    <svg viewBox="0 0 120 120" class="oat-symbol" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <g fill="none" stroke="#8755ff" stroke-width="7" stroke-linecap="round">
+        <path d="M12 37 V20 Q12 10 22 10 H42"/>
+        <path d="M78 10 H98 Q108 10 108 20 V37"/>
+        <path d="M12 83 V100 Q12 110 22 110 H42"/>
+        <path d="M78 110 H98 Q108 110 108 100 V83"/>
+      </g>
+      <circle cx="60" cy="60" r="39" fill="#fff"/>
+      <g fill="#111116">
+        <path d="M60 21 L76 36 L57 55 L38 35 Z"/>
+        <path d="M99 60 L84 76 L65 57 L85 38 Z"/>
+        <path d="M60 99 L44 84 L63 65 L82 85 Z"/>
+        <path d="M21 60 L36 44 L55 63 L35 82 Z"/>
+      </g>
+      <path d="M52 47 L76 60 L52 74 Z" fill="#8755ff"/>
+    </svg>
+    <span class="oat-name"><strong>OAT</strong><small>STUDIO</small><em class="oat-agency">AGENCIA DE MARKETING</em></span>
+    <span class="oat-divider"></span>
+    <span class="oat-slogan">
+      <strong>Crea. Conecta. <span>Crece.</span></strong>
+      <small>MARKETING AUDIOVISUAL<br>PARA TU NEGOCIO</small>
+    </span>
+  </a>
+  <div>Marketing audiovisual · Crea. Conecta. Crece.</div>
+  <div>© 2026 OAT STUDIO</div>
+</footer>
+
+<script>
+const menuToggle = document.getElementById("menuToggle");
+const nav = document.getElementById("nav");
+
+function setMenu(open) {
+  nav.classList.toggle("active", open);
+  menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+  menuToggle.textContent = open ? "✕" : "☰";
+}
+
+menuToggle.addEventListener("click", () => setMenu(!nav.classList.contains("active")));
+nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+
+const revealEls = document.querySelectorAll(".reveal");
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+} else {
+  revealEls.forEach(el => el.classList.add("visible"));
+}
+
+// FORMULARIO -> GOOGLE SHEETS
+// Pega aquí la URL de tu aplicación web de Google Apps Script
+const SCRIPT_URL = "PEGA_AQUI_LA_URL_DE_APPS_SCRIPT";
+
+const form = document.getElementById("contactForm");
+const formBtn = document.getElementById("formBtn");
+const formMsg = document.getElementById("formMsg");
+
+function showMsg(text, error) {
+  formMsg.textContent = text;
+  formMsg.classList.toggle("error", !!error);
+}
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(form));
+  form.querySelectorAll("input,textarea").forEach(el => el.classList.remove("invalid"));
+
+  const missing = ["nombre", "contacto"].filter(k => !data[k].trim());
+  if (missing.length) {
+    missing.forEach(k => form.elements[k].classList.add("invalid"));
+    showMsg("Rellena tu nombre y un teléfono o email.", true);
+    return;
+  }
+  if (data.web) return; // anti-spam: los robots rellenan este campo oculto
+  if (SCRIPT_URL.startsWith("PEGA_AQUI")) {
+    showMsg("Falta configurar la conexión con Google Sheets.", true);
+    return;
+  }
+
+  formBtn.disabled = true;
+  showMsg("Enviando...", false);
+  try {
+    await fetch(SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      body: new URLSearchParams(data)
+    });
+    form.reset();
+    showMsg("¡Gracias! Hemos recibido tu mensaje y te contactaremos pronto.", false);
+  } catch (err) {
+    showMsg("No se ha podido enviar. Inténtalo de nuevo en un momento.", true);
+  } finally {
+    formBtn.disabled = false;
+  }
+});
+</script>
+
+</body>
+</html>
